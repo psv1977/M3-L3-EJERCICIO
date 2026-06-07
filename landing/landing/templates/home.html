@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main>
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Nebula X1</h1>
+            <p>Potencia, diseño y tecnología en un solo dispositivo.</p>
+            <a href="#producto" class="btn">Conocer más</a>
+        </div>
+
+        <div class="phone">
+            <div class="screen"></div>
+        </div>
+    </section>
+
+    <section class="product" id="producto">
+        <h2>Diseñado para el futuro</h2>
+        <p>
+            Un smartphone elegante, rápido y preparado para acompañarte
+            en tus estudios, trabajo y entretenimiento.
+        </p>
+    </section>
+
+    <section class="features" id="caracteristicas">
+        <div class="card">
+            <h3>Pantalla OLED</h3>
+            <p>Colores intensos y negros profundos para una experiencia visual superior.</p>
+        </div>
+
+        <div class="card">
+            <h3>Chip N1</h3>
+            <p>Rendimiento veloz para videojuegos, edición y multitarea.</p>
+        </div>
+
+        <div class="card">
+            <h3>Cámara Pro</h3>
+            <p>Fotografías nítidas incluso en condiciones de poca luz.</p>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+        <h2>Contacto</h2>
+
+        {% if enviado %}
+            <p class="success-message">Mensaje enviado correctamente.</p>
+        {% endif %}
+
+        <form method="POST" class="contact-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Enviar mensaje</button>
+        </form>
+    </section>
+</main>
+
+{% endblock %}
